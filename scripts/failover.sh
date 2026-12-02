@@ -20,22 +20,27 @@ probe &
 PROBE=$!
 trap 'kill $PROBE 2>/dev/null || true; rm -f "$LOG"' EXIT
 
-kubectl --context "$PROFILE" get pods -l app=canteen -o wide --no-headers | awk '{print $1, $7}'
+pods() {
+  kubectl --context "$PROFILE" get pods -l app=canteen --no-headers \
+    -o custom-columns=POD:.metadata.name,PHASE:.status.phase,NODE:.spec.nodeName
+}
+
+pods
 sleep 5
 echo "$(date +%T) $MODE $NODE"
 case $MODE in
   drain) kubectl --context "$PROFILE" drain "$NODE" --ignore-daemonsets --delete-emptydir-data --timeout=90s ;;
-  kill) docker stop "$NODE" >/dev/null ;;
+  kill) minikube -p "$PROFILE" node stop "$NODE" >/dev/null ;;
   pod) kubectl --context "$PROFILE" delete "$(kubectl --context "$PROFILE" get pods -l app=canteen -o name | head -1)" ;;
   rollout) kubectl --context "$PROFILE" rollout restart deployment/canteen && kubectl --context "$PROFILE" rollout status deployment/canteen ;;
   *) echo "usage: failover.sh drain|kill|pod|rollout [node]" >&2; exit 2 ;;
 esac
 sleep 90
-kubectl --context "$PROFILE" get pods -l app=canteen -o wide --no-headers | awk '{print $1, $3, $7}'
+pods
 
 case $MODE in
   drain) kubectl --context "$PROFILE" uncordon "$NODE" >/dev/null ;;
-  kill) docker start "$NODE" >/dev/null ;;
+  kill) minikube -p "$PROFILE" node start "$NODE" >/dev/null ;;
 esac
 
 awk '
