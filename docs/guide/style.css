@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --paper: #fbf9f4;
+  --ink: #1d2433;
+  --muted: #5a6376;
+  --rule: #e3ddd0;
+  --code-bg: #f1ede2;
+  --tf: #6a3fc8;
+  --tf-tint: #efe9fb;
+  --k8s: #2b62d6;
+  --k8s-tint: #e6edfb;
+  --kind: #0b7f73;
+  --kind-tint: #e1f3f0;
+  --demo: #a84d08;
+  --demo-tint: #fbebdb;
+  --warn: #a3242a;
+  --warn-tint: #fbe6e5;
+  --accent: var(--ink);
+  --accent-tint: #efebe0;
+}
+
+@page { size: A4; margin: 20mm 20mm 22mm 20mm; background: #fbf9f4; @bottom-left { content: "Canteen on kind"; font: 500 8pt 'Instrument Sans'; color: #8a8f9c; } @bottom-right { content: counter(page); font: 500 8pt 'Instrument Sans'; color: #8a8f9c; } }
+@page :first { margin: 0; background: #1d2433; @bottom-left { content: none; } @bottom-right { content: none; } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 10.4pt/1.6 'Source Serif 4', Georgia, serif; font-variant-numeric: oldstyle-nums; hanging-punctuation: first; }
+
+p { margin: 0 0 3.2mm; max-width: 68ch; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 3.5mm; padding-left: 5.5mm; max-width: 68ch; }
+li { margin-bottom: 1.2mm; }
+strong { font-weight: 600; }
+em { font-style: italic; }
+a { color: inherit; }
+
+h1, h2, h3, h4 { font-family: 'Bricolage Grotesque', 'Instrument Sans', sans-serif; color: var(--ink); break-after: avoid; text-wrap: balance; }
+h2 { font-weight: 800; font-size: 25pt; line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 6mm; padding-top: 5mm; border-top: 3px solid var(--accent); }
+h3 { font-weight: 700; font-size: 14pt; line-height: 1.2; letter-spacing: -0.01em; margin: 9mm 0 2.6mm; }
+h4 { font-weight: 700; font-size: 10.8pt; margin: 5.5mm 0 1.6mm; }
+.chapter { break-before: page; }
+.chapter.tf { --accent: var(--tf); --accent-tint: var(--tf-tint); }
+.chapter.k8s { --accent: var(--k8s); --accent-tint: var(--k8s-tint); }
+.chapter.kind { --accent: var(--kind); --accent-tint: var(--kind-tint); }
+.chapter.demo { --accent: var(--demo); --accent-tint: var(--demo-tint); }
+.lead { font-size: 12.2pt; line-height: 1.5; color: #2c3446; max-width: 62ch; margin-bottom: 6mm; }
+
+code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 8.6pt; background: var(--code-bg); padding: 0.2mm 1.1mm; border-radius: 3px; font-variant-numeric: normal; letter-spacing: -0.01em; }
+
+.codeblock { margin: 0 0 5mm; border-radius: 6px; background: var(--code-bg); break-inside: avoid; overflow: hidden; }
+.codeblock .cap { font: 600 7.6pt 'Instrument Sans'; letter-spacing: 0.02em; color: var(--muted); padding: 2mm 4mm 1.4mm; border-bottom: 1px solid var(--rule); background: #ebe6d9; }
+.codeblock .cap b { color: var(--accent); font-weight: 700; }
+.codeblock pre { margin: 0; padding: 2.6mm 0 3mm; font: 400 7.9pt/1.42 'JetBrains Mono', monospace; font-variant-numeric: normal; }
+.codeblock .ln { display: flex; justify-content: space-between; align-items: center; min-height: 1.42em; padding: 0 4mm; white-space: pre; }
+.codeblock .ln.hl { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.mk { flex: none; width: 4.1mm; height: 4.1mm; border-radius: 50%; background: var(--accent); color: #fff; font: 700 6.4pt/4.1mm 'Instrument Sans'; text-align: center; margin-left: 3mm; }
+.codeblock.out pre { color: #2c3446; }
+
+ol.notes { list-style: none; padding: 0; margin: -1.5mm 0 6mm; max-width: none; counter-reset: n; }
+ol.notes li { display: grid; grid-template-columns: 6.5mm 1fr; gap: 2mm; margin-bottom: 2mm; break-inside: avoid; }
+ol.notes li::before { counter-increment: n; content: counter(n); width: 4.4mm; height: 4.4mm; margin-top: 0.6mm; border-radius: 50%; background: var(--accent); color: #fff; font: 700 6.8pt/4.4mm 'Instrument Sans'; text-align: center; }
+
+table { border-collapse: collapse; width: 100%; margin: 1mm 0 6mm; font: 400 9pt/1.4 'Instrument Sans', sans-serif; break-inside: auto; }
+th { text-align: left; font-weight: 600; font-size: 7.8pt; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); padding: 1.6mm 3mm 1.6mm 0; border-bottom: 1.5px solid var(--ink); }
+td { padding: 2mm 3mm 2mm 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+tr { break-inside: avoid; }
+td:first-child { font-weight: 600; }
+td code { font-size: 7.8pt; }
+
+.box { border-radius: 6px; padding: 3.6mm 5mm 2.4mm; margin: 4mm 0 6mm; break-inside: avoid; max-width: 150mm; }
+.box > .t { font: 700 9pt 'Instrument Sans'; margin-bottom: 1.4mm; }
+.box p, .box ul, .box ol { font-size: 9.8pt; line-height: 1.5; }
+.box.say { background: var(--demo-tint); } .box.say > .t { color: var(--demo); }
+.box.warn { background: var(--warn-tint); } .box.warn > .t { color: var(--warn); }
+.box.idea { background: var(--accent-tint); } .box.idea > .t { color: var(--accent); }
+
+figure { margin: 3mm 0 7mm; break-inside: avoid; }
+figure svg { width: 100%; height: auto; display: block; }
+figcaption { font: 400 8.4pt/1.4 'Instrument Sans'; color: var(--muted); margin-top: 1.6mm; max-width: 140mm; }
+svg text { font-family: 'Instrument Sans', sans-serif; }
+
+.cover { width: 210mm; height: 297mm; padding: 26mm 22mm 20mm; position: relative; overflow: hidden; background: var(--ink); color: #f3efe4; break-after: page; }
+.cover h1 { font: 800 62pt/0.95 'Bricolage Grotesque'; letter-spacing: -0.035em; color: #fbf9f4; margin: 0 0 8mm; max-width: 150mm; }
+.cover .sub { font: 400 15pt/1.4 'Source Serif 4'; color: #cfd3dd; max-width: 120mm; margin-bottom: 0; }
+.cover .foot { position: absolute; left: 22mm; bottom: 20mm; font: 500 9pt/1.5 'Instrument Sans'; color: #98a0b3; }
+.cover svg { position: absolute; left: 0; bottom: 38mm; width: 210mm; }
+
+.toc { max-width: 150mm; margin-top: 4mm; }
+.toc div { display: grid; grid-template-columns: 38mm 1fr; padding: 2.4mm 0; border-bottom: 1px solid var(--rule); font: 400 9.6pt/1.4 'Instrument Sans'; }
+.toc div b { font: 700 10.6pt 'Bricolage Grotesque'; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+.small { font-size: 9pt; color: var(--muted); }
+::selection { background: #f0d9a8; }
+
+figure.sm svg { width: 82%; }
+figure.xs svg { width: 70%; }
