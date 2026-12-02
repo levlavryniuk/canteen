@@ -1,5 +1,4 @@
-minikube_cluster.canteen: Refreshing state... [id=canteen]
-terraform_data.network_fix: Refreshing state... [id=84b4ead2-e26a-5f43-075d-2429865a8865]
+kind_cluster.canteen: Refreshing state... [id=canteen-]
 
 No changes. Your infrastructure matches the configuration.
 

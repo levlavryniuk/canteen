@@ -1,6 +1,11 @@
-canteen-566c4f97bb-6h6sj canteen-m02
-canteen-566c4f97bb-tz4h4 canteen-m03
-11:06:02 drain canteen-m03
-canteen-566c4f97bb-6h6sj Running canteen-m02
-canteen-566c4f97bb-pnfgj Running canteen
-527 requests, 0 failed, failure window 0 ms
+canteen-bf5db5d4c-489b5   Running   canteen-worker3
+canteen-bf5db5d4c-75vpb   Running   canteen-worker
+12:22:11 drain canteen-worker3
+node/canteen-worker3 cordoned
+Warning: ignoring DaemonSet-managed Pods: kube-system/kindnet-t8szn, kube-system/kube-proxy-92smd
+evicting pod default/canteen-bf5db5d4c-489b5
+pod/canteen-bf5db5d4c-489b5 evicted
+node/canteen-worker3 drained
+canteen-bf5db5d4c-75vpb   Running   canteen-worker
+canteen-bf5db5d4c-fdghp   Running   canteen-worker2
+941 requests, 0 failed, failure window 0 ms
