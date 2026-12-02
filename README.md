@@ -1,8 +1,6 @@
 # Canteen
 
-A small pre-order service for a campus canteen, used as the application for a DevOps final project: Docker, GitHub Actions, Terraform, and a 4-node kind cluster that keeps serving when a node is lost.
-
-Orders are kept in memory. There is no database.
+Canteen is a small pre-order service for a campus canteen. It is the application for a DevOps final project: Docker, GitHub Actions, Terraform, and a 4-node kind cluster that keeps serving when a node is lost. Orders are kept in memory and there is no database.
 
 ## Endpoints
 
@@ -40,9 +38,9 @@ scripts/deploy.sh
 curl localhost:30080/health
 ```
 
-`terraform apply` creates a cluster named `canteen` with one control-plane node and three workers, and maps NodePort 30080 on the control-plane container to `localhost:30080`.
+`terraform apply` creates a cluster named `canteen` with one control-plane node and three workers. It maps NodePort 30080 on the control-plane container to `localhost:30080`.
 
-`scripts/deploy.sh` builds the image named in `k8s/deployment.yaml` (`canteen:1.0`), loads it into the nodes with `kind load`, creates the `canteen-secrets` secret with a random token if it does not exist yet (so the token never touches the repository), applies `k8s/` and waits for the rollout. Nothing is pushed to a registry.
+`scripts/deploy.sh` builds the image named in `k8s/deployment.yaml` (`canteen:1.0`) and loads it into the nodes with `kind load`. If `canteen-secrets` doesn't exist yet, it creates it with a random token, so the token never touches the repository. Then it applies `k8s/` and waits for the rollout. Nothing is pushed to a registry.
 
 Tear down with `terraform -chdir=terraform destroy`.
 
@@ -55,7 +53,7 @@ scripts/failover.sh rollout
 scripts/failover.sh kill
 ```
 
-Each one sends ten requests a second to `/health` while the failure happens and prints how many failed.
+Each script sends ten requests a second to `/health` while the failure happens, then prints how many requests failed.
 
 ## Layout
 
