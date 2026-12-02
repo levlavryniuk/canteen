@@ -3,12 +3,7 @@ variable "cluster_name" {
   default = "canteen"
 }
 
-variable "nodes" {
+variable "workers" {
   type    = number
   default = 3
-}
-
-variable "kubernetes_version" {
-  type    = string
-  default = "v1.35.1"
 }

@@ -2,12 +2,12 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-PROFILE=${PROFILE:-canteen}
+CLUSTER=${CLUSTER:-canteen}
 TAG=$(date +%s)
-KUBECTL="kubectl --context $PROFILE"
+KUBECTL="kubectl --context kind-$CLUSTER"
 
 docker build -t "canteen:$TAG" .
-minikube -p "$PROFILE" image load "canteen:$TAG"
+kind load docker-image "canteen:$TAG" --name "$CLUSTER"
 
 $KUBECTL get secret canteen-secrets >/dev/null 2>&1 ||
   $KUBECTL create secret generic canteen-secrets --from-literal=ORDER_TOKEN="$(openssl rand -hex 16)"

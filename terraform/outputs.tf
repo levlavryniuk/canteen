@@ -1,7 +1,7 @@
 output "cluster_name" {
-  value = minikube_cluster.canteen.cluster_name
+  value = kind_cluster.canteen.name
 }
 
 output "api_server" {
-  value = minikube_cluster.canteen.host
+  value = kind_cluster.canteen.endpoint
 }
