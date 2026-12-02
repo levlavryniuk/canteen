@@ -1,7 +1,7 @@
-canteen-566c4f97bb-6h6sj canteen-m02
-canteen-566c4f97bb-pnfgj canteen
-11:06:59 pod canteen-m03
-pod "canteen-566c4f97bb-6h6sj" deleted from default namespace
-canteen-566c4f97bb-mmnxj Running canteen-m03
-canteen-566c4f97bb-pnfgj Running canteen
-509 requests, 0 failed, failure window 0 ms
+canteen-bf5db5d4c-75vpb   Running   canteen-worker
+canteen-bf5db5d4c-fdghp   Running   canteen-worker2
+12:24:05 pod canteen-worker3
+pod "canteen-bf5db5d4c-75vpb" deleted from default namespace
+canteen-bf5db5d4c-dwg2r   Running   canteen-worker
+canteen-bf5db5d4c-fdghp   Running   canteen-worker2
+937 requests, 0 failed, failure window 0 ms

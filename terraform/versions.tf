@@ -2,13 +2,9 @@ terraform {
   required_version = ">= 1.5"
 
   required_providers {
-    minikube = {
-      source  = "scott-the-programmer/minikube"
-      version = "~> 0.8"
+    kind = {
+      source  = "tehcyx/kind"
+      version = "~> 0.9"
     }
   }
-}
-
-provider "minikube" {
-  kubernetes_version = var.kubernetes_version
 }

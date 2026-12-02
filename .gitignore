@@ -2,6 +2,6 @@ node_modules/
 .terraform/
 *.tfstate
 *.tfstate.*
-terraform/kubeconfig
+terraform/canteen-config
 report.xml
 .env

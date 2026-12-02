@@ -1,6 +1,6 @@
-canteen-566c4f97bb-mmnxj canteen-m03
-canteen-566c4f97bb-pnfgj canteen
-11:07:53 rollout canteen-m03
+canteen-bf5db5d4c-dwg2r   Running   canteen-worker
+canteen-bf5db5d4c-fdghp   Running   canteen-worker2
+12:25:59 rollout canteen-worker3
 deployment.apps/canteen restarted
 Waiting for deployment "canteen" rollout to finish: 1 out of 2 new replicas have been updated...
 Waiting for deployment "canteen" rollout to finish: 1 out of 2 new replicas have been updated...
@@ -8,6 +8,6 @@ Waiting for deployment "canteen" rollout to finish: 1 out of 2 new replicas have
 Waiting for deployment "canteen" rollout to finish: 1 old replicas are pending termination...
 Waiting for deployment "canteen" rollout to finish: 1 old replicas are pending termination...
 deployment "canteen" successfully rolled out
-canteen-54bd69fb76-2fdvv Running canteen-m03
-canteen-54bd69fb76-47c6f Running canteen-m02
-484 requests, 0 failed, failure window 0 ms
+canteen-844756f4c6-mnxmw   Running   canteen-worker3
+canteen-844756f4c6-wlqb8   Running   canteen-worker
+919 requests, 0 failed, failure window 0 ms

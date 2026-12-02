@@ -1,6 +1,6 @@
 # Canteen
 
-A small pre-order service for a campus canteen, used as the application for a DevOps final project: Docker, GitHub Actions, Terraform, and a 3-node minikube cluster that keeps serving when a node is lost.
+A small pre-order service for a campus canteen, used as the application for a DevOps final project: Docker, GitHub Actions, Terraform, and a 4-node kind cluster that keeps serving when a node is lost.
 
 Orders are kept in memory. There is no database.
 
@@ -29,20 +29,20 @@ docker compose up --build
 curl localhost:8080/menu
 ```
 
-## Run on minikube
+## Run on kind
 
-Needs Docker, minikube, kubectl, Terraform and openssl.
+Needs Docker, kind, kubectl, Terraform and openssl.
 
 ```sh
 terraform -chdir=terraform init
 terraform -chdir=terraform apply
 scripts/deploy.sh
-curl $(minikube -p canteen ip):30080/health
+curl localhost:30080/health
 ```
 
-`terraform apply` creates a 3-node cluster named `canteen` and then runs `scripts/fix-network.sh`, which works around two problems with minikube on this machine: the nodes cannot pull the CNI image because the host resolver does not listen on minikube's network, and the Terraform provider leaves a generic bridge CNI config active, which gives pods on different nodes the same IP range.
+`terraform apply` creates a cluster named `canteen` with one control-plane node and three workers, and maps NodePort 30080 on the control-plane container to `localhost:30080`.
 
-`scripts/deploy.sh` builds the image, loads it into the nodes, creates the `canteen-secrets` secret with a random token on first run, and applies `k8s/`. Nothing is pushed to a registry.
+`scripts/deploy.sh` builds the image, loads it into the nodes with `kind load`, creates the `canteen-secrets` secret with a random token on first run, and applies `k8s/`. Nothing is pushed to a registry.
 
 Tear down with `terraform -chdir=terraform destroy`.
 
@@ -63,7 +63,7 @@ Each one sends ten requests a second to `/health` while the failure happens and 
 src/         service and tests
 Dockerfile   image
 k8s/         ConfigMap, Deployment, PodDisruptionBudget, Service
-terraform/   minikube cluster
-scripts/     deploy, failover, network fix
+terraform/   kind cluster
+scripts/     deploy, failover
 docs/        product definition, runbook, write-up, evidence
 ```
