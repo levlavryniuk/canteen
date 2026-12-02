@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: canteen-config
+data:
+  CANTEEN_NAME: Campus Canteen
+  PORT: "8080"
