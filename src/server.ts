@@ -1,6 +1,6 @@
 import { hostname } from "node:os";
 
-export const MENU = ["soup", "sandwich", "salad", "coffee"];
+export const MENU = ["soup", "sandwich", "salad", "coffee", "tea"];
 
 type Order = { id: number; item: string; pod: string };
 
