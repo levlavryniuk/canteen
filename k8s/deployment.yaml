@@ -25,7 +25,7 @@ spec:
               app: canteen
       containers:
         - name: canteen
-          image: canteen
+          image: canteen:1.0
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
