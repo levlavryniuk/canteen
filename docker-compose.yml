@@ -1,0 +1,13 @@
+services:
+  canteen:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      CANTEEN_NAME: Local Canteen
+      ORDER_TOKEN: ${ORDER_TOKEN:-local-dev-token}
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 3

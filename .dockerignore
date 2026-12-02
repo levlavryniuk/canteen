@@ -1,0 +1,10 @@
+.git
+.github
+node_modules
+src/*.test.ts
+terraform
+k8s
+scripts
+docs
+report.xml
+.env
