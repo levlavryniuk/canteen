@@ -1,6 +1,6 @@
 # Write-up
 
-Track: local, a 3-node minikube cluster (one control plane, two workers that also run pods) on one machine. It costs nothing and has the same scheduler, Service and probe behaviour as a managed cluster.
+Track: local, a 4-node kind cluster (one control plane, three workers) on one machine; each node is a Docker container. It costs nothing and has the same scheduler, Service and probe behaviour as a managed cluster.
 
 ## Container
 
@@ -17,7 +17,7 @@ Not done yet: the repository has no GitHub remote, so the pipeline has not run, 
 
 ## Terraform
 
-`terraform/` defines the cluster with the `scott-the-programmer/minikube` provider: name, node count and Kubernetes version are variables, the cluster name and API address are outputs. A `terraform_data` resource runs `scripts/fix-network.sh` after the cluster is created (see the README for why). There are no credentials. State is local.
+`terraform/` defines the cluster with the `tehcyx/kind` provider: cluster name and worker count are variables, the cluster name and API address are outputs. One resource creates the whole cluster, with no scripts. There are no credentials. State is local.
 
 - `docs/evidence/terraform-apply.txt`: apply from nothing.
 - `docs/evidence/terraform-plan-no-changes.txt`: re-plan, "No changes".
@@ -41,21 +41,21 @@ State: orders live in the memory of the pod that took them. Each replica has its
 
 ## Failover
 
-`scripts/failover.sh` sends ten requests a second to `/health` through the control-plane node's NodePort. Output is in `docs/evidence/`.
+`scripts/failover.sh` sends ten requests a second to `/health` through NodePort 30080, which is mapped to the control-plane container. Output is in `docs/evidence/`.
 
 | Failure | Requests | Failed |
 |---|---|---|
-| `kubectl drain` of a worker | 527 | 0 |
-| delete one pod | 509 | 0 |
-| rolling restart | 484 | 0 |
-| stop a node with `minikube node stop` | 580 | 44, over about 52 s |
+| `kubectl drain` of a worker | 941 | 0 |
+| delete one pod | 937 | 0 |
+| rolling restart | 919 | 0 |
+| `docker stop` a worker | 481 | 48, over about 60 s |
 
 A drain or a rollout is announced, so the endpoint is removed first. A stopped node is silent: Kubernetes waits 40 s (the default) before marking it NotReady, and until then about half the requests go to the dead pod. The window can be shortened by lowering `node-monitor-grace-period` on the controller manager; it was left at the default.
 
 ## Single points of failure
 
 1. Orders are in memory: lost on restart, not shared between replicas.
-2. One control-plane node, which is also the address the demo uses. If it stops, running pods keep serving but nothing is rescheduled.
+2. One control-plane node, which is also where `localhost:30080` is mapped. If it stops, the demo address stops and nothing is rescheduled.
 3. One machine and one Docker daemon: node failure here is a simulation.
 4. About 40 s of failed requests on an unannounced node loss.
 5. The secret is an ordinary Kubernetes Secret, not encrypted at rest.
