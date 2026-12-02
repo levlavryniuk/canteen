@@ -65,5 +65,5 @@ Dockerfile   image
 k8s/         ConfigMap, Deployment, PodDisruptionBudget, Service
 terraform/   kind cluster
 scripts/     deploy, failover
-docs/        product definition, runbook, write-up, evidence
+docs/        product definition, architecture, runbook, write-up, evidence
 ```

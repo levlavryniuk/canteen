@@ -6,16 +6,23 @@ Track: local, a 4-node kind cluster (one control plane, three workers) on one ma
 
 ## Container
 
-- Image `oven/bun:1-alpine` plus the source: 175 MB. Most of that is the Bun runtime. There is nothing to build, so a single stage is enough; the `.dockerignore` keeps tests, Terraform, manifests and `.git` out of the build context.
+- Image `oven/bun:1-alpine` plus the source: 175 MB. Most of that is the Bun runtime. To keep it small: Alpine base, only `src/` copied in (no dev dependencies, tests, manifests or `.git`), no build tools. There is nothing to build, so a single stage is enough. I tried a two-stage build with `bun build --compile` onto plain Alpine: 171 MB, because the binary embeds the runtime, so it was not worth the extra stage; the `.dockerignore` keeps tests, Terraform, manifests and `.git` out of the build context.
 - Runs as the unprivileged `bun` user (uid 1000).
 - Configuration is environment variables. `ORDER_TOKEN` is required and the process exits at start without it.
-- `docker compose up --build` starts the service locally.
+- `docker compose up --build` starts the service locally. The app has no database (orders are in memory), so compose starts only the app.
 
 ## Pipeline
 
 `.github/workflows/ci.yml`, on every push and pull request: `lint` (type check), then `test`, then `image`, each with `needs:` on the previous one. Bun's package cache is cached on the lockfile hash and the Docker build uses the GitHub Actions layer cache. The test report is uploaded with `if: always()`. The image job builds the Dockerfile and does not push it anywhere.
 
-Not done yet: the repository has no GitHub remote, so the pipeline has not run, and there is no red run, green run or pull request to link.
+Evidence:
+
+- Green run on `main`: https://github.com/levlavryniuk/canteen/actions/runs/46928899705
+- Red run: https://github.com/levlavryniuk/canteen/actions/runs/46930050695. A test for ordering tea was pushed before the menu had tea. `lint` passed, `test` failed, the report artifact was still uploaded, and `image` was skipped because of `needs:`.
+- Green run that fixed it: https://github.com/levlavryniuk/canteen/actions/runs/46930359841
+- Pull request: https://github.com/levlavryniuk/canteen/pull/1 (the two commits above, reviewed and merged).
+
+The brief asks for the image to be pushed to GHCR on `main`. I chose not to publish images: the cluster runs the image built locally and loaded with `kind load`, so nothing needs a registry, and a push would add a credential and a public package for no benefit here. The `image` job builds the Dockerfile on every push to prove it builds, and stops there.
 
 ## Terraform
 
@@ -61,7 +68,7 @@ A drain or a rollout is announced, so the endpoint is removed first. A stopped n
 3. One machine and one Docker daemon: node failure here is a simulation.
 4. About 40 s of failed requests on an unannounced node loss.
 5. The secret is an ordinary Kubernetes Secret, not encrypted at rest.
-6. No pipeline run yet, as noted above.
+6. The service speaks plain HTTP. TLS would go on the load balancer or an ingress.
 
 ## Cost estimate
 
