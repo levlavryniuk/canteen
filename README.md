@@ -37,14 +37,13 @@ Needs Docker, kind, kubectl, Terraform and openssl.
 terraform -chdir=terraform init
 terraform -chdir=terraform apply
 kubectl --context kind-canteen create secret generic canteen-secrets --from-literal=ORDER_TOKEN=$(openssl rand -hex 16)
-kubectl --context kind-canteen apply -f k8s/
 scripts/deploy.sh
 curl localhost:30080/health
 ```
 
 `terraform apply` creates a cluster named `canteen` with one control-plane node and three workers, and maps NodePort 30080 on the control-plane container to `localhost:30080`.
 
-`scripts/deploy.sh` builds the image, loads it into the nodes with `kind load`, and points the Deployment at it with `kubectl set image`. `k8s/` is applied once by hand because the manifest holds no image tag; the `canteen-secrets` secret is created once by hand (the command above), so the token never touches the repository.
+`scripts/deploy.sh` builds the image named in `k8s/deployment.yaml` (`canteen:1.0`), loads it into the nodes with `kind load`, applies `k8s/` and waits for the rollout. The `canteen-secrets` secret is created once by hand (the command above), so the token never touches the repository. Nothing is pushed to a registry.
 
 Tear down with `terraform -chdir=terraform destroy`.
 
