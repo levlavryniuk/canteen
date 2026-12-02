@@ -6,12 +6,11 @@ All commands assume the repository root and the `canteen` kind cluster.
 
 ```sh
 terraform -chdir=terraform apply
-kubectl --context kind-canteen create secret generic canteen-secrets --from-literal=ORDER_TOKEN=$(openssl rand -hex 16)
 scripts/deploy.sh
 curl localhost:30080/health
 ```
 
-The secret is created once per cluster. `scripts/deploy.sh` is also how a code change is released: change the tag in `k8s/deployment.yaml` (for example `canteen:1.0` to `canteen:1.1`), then run the script. It builds that tag and does a rolling update with `maxUnavailable: 0`, so a new pod is ready before an old one stops. If the tag is not changed, nothing rolls: the pods keep running the old image.
+`scripts/deploy.sh` creates the secret on the first run and keeps it afterwards. `scripts/deploy.sh` is also how a code change is released: change the tag in `k8s/deployment.yaml` (for example `canteen:1.0` to `canteen:1.1`), then run the script. It builds that tag and does a rolling update with `maxUnavailable: 0`, so a new pod is ready before an old one stops. If the tag is not changed, nothing rolls: the pods keep running the old image.
 
 ## Roll back
 
