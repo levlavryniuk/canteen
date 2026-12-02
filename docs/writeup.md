@@ -34,7 +34,7 @@ Not done yet: the repository has no GitHub remote, so the pipeline has not run, 
 | readiness and liveness on `/health` | the service has no dependencies, so one endpoint is enough |
 | `preStop` sleep 3 and a SIGTERM handler | the Service stops routing before the pod stops, and the process exits immediately instead of waiting for SIGKILL |
 | requests 25m CPU / 32Mi, limits 250m / 128Mi | measured at idle: about 5 MiB and 0.01% CPU per pod; limits leave room for bursts |
-| ConfigMap `canteen-config`, Secret `canteen-secrets` | name and port are configuration; the token is created by `deploy.sh` and never committed |
+| ConfigMap `canteen-config`, Secret `canteen-secrets` | name and port are configuration; the token is created once with `kubectl create secret` and never committed |
 | NodePort 30080 | reachable on the node IP without an ingress controller |
 
 State: orders live in the memory of the pod that took them. Each replica has its own list, `GET /orders` shows only the answering pod's orders, and a restarted pod starts empty. This is a limitation of the in-memory design, not something Kubernetes can fix.
