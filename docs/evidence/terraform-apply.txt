@@ -1,0 +1,131 @@
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # minikube_cluster.canteen will be created
+  + resource "minikube_cluster" "canteen" {
+      + addons                     = [
+          + "default-storageclass",
+          + "storage-provisioner",
+        ]
+      + apiserver_name             = "minikubeCA"
+      + apiserver_names            = (known after apply)
+      + apiserver_port             = (known after apply)
+      + auto_pause_interval        = 1
+      + auto_update_drivers        = true
+      + base_image                 = "gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24"
+      + cache_images               = true
+      + cert_expiration            = 1576800
+      + client_certificate         = (sensitive value)
+      + client_key                 = (sensitive value)
+      + cluster_ca_certificate     = (sensitive value)
+      + cluster_name               = "canteen"
+      + cni                        = "kindnet"
+      + container_runtime          = "docker"
+      + cpus                       = "2"
+      + delete_on_failure          = false
+      + disable_coredns_log        = false
+      + disable_driver_mounts      = false
+      + disable_metrics            = false
+      + disable_optimizations      = false
+      + disk_size                  = "20000mb"
+      + dns_domain                 = "cluster.local"
+      + dns_proxy                  = false
+      + download_only              = false
+      + driver                     = "docker"
+      + dry_run                    = false
+      + embed_certs                = false
+      + extra_disks                = 0
+      + force                      = false
+      + force_systemd              = false
+      + ha                         = false
+      + host                       = (known after apply)
+      + host_dns_resolver          = true
+      + host_only_cidr             = "192.168.59.1/24"
+      + host_only_nic_type         = "virtio"
+      + hyperkit_vsock_ports       = (known after apply)
+      + hyperv_use_external_switch = false
+      + id                         = (known after apply)
+      + insecure_registry          = (known after apply)
+      + install_addons             = true
+      + interactive                = true
+      + iso_url                    = (known after apply)
+      + keep_context               = false
+      + kvm_gpu                    = false
+      + kvm_hidden                 = false
+      + kvm_network                = "default"
+      + kvm_numa_count             = 1
+      + kvm_qemu_uri               = "qemu:///system"
+      + mdns                       = false
+      + memory                     = "2048mb"
+      + mount                      = false
+      + mount_9p_version           = "9p2000.L"
+      + mount_gid                  = "docker"
+      + mount_msize                = 262144
+      + mount_port                 = 0
+      + mount_string               = "/home:/minikube-host"
+      + mount_type                 = "9p"
+      + mount_uid                  = "docker"
+      + namespace                  = "default"
+      + nat_nic_type               = "virtio"
+      + native_ssh                 = true
+      + network                    = (known after apply)
+      + nfs_share                  = (known after apply)
+      + nfs_shares_root            = "/nfsshares"
+      + no_kubernetes              = false
+      + no_vtx_check               = false
+      + nodes                      = 3
+      + output                     = "text"
+      + ports                      = (known after apply)
+      + preload                    = true
+      + preload_source             = "auto"
+      + registry_mirror            = (known after apply)
+      + rosetta                    = false
+      + service_cluster_ip_range   = "10.96.0.0/12"
+      + socket_vmnet_client_path   = "/usr/local/opt/socket_vmnet/bin/socket_vmnet_client"
+      + socket_vmnet_path          = "/usr/local/var/run/socket_vmnet"
+      + ssh_port                   = 22
+      + ssh_user                   = "root"
+      + vm                         = false
+      + vmnet_offloading           = false
+      + wait_timeout               = 6
+    }
+
+  # terraform_data.network_fix will be created
+  + resource "terraform_data" "network_fix" {
+      + id = (known after apply)
+    }
+
+Plan: 2 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + api_server   = (known after apply)
+  + cluster_name = "canteen"
+minikube_cluster.canteen: Creating...
+minikube_cluster.canteen: Still creating... [00m10s elapsed]
+minikube_cluster.canteen: Still creating... [00m20s elapsed]
+minikube_cluster.canteen: Still creating... [00m30s elapsed]
+minikube_cluster.canteen: Still creating... [00m40s elapsed]
+minikube_cluster.canteen: Creation complete after 44s [id=canteen]
+terraform_data.network_fix: Creating...
+terraform_data.network_fix: Provisioning with 'local-exec'...
+terraform_data.network_fix (local-exec): Executing: ["/bin/sh" "-c" "./../scripts/fix-network.sh canteen"]
+terraform_data.network_fix (local-exec): Waiting for daemon set "kindnet" rollout to finish: 0 of 3 updated pods are available...
+terraform_data.network_fix (local-exec): Waiting for daemon set "kindnet" rollout to finish: 1 of 3 updated pods are available...
+terraform_data.network_fix (local-exec): Waiting for daemon set "kindnet" rollout to finish: 2 of 3 updated pods are available...
+terraform_data.network_fix (local-exec): daemon set "kindnet" successfully rolled out
+terraform_data.network_fix: Still creating... [00m10s elapsed]
+terraform_data.network_fix (local-exec): node/canteen condition met
+terraform_data.network_fix (local-exec): node/canteen-m02 condition met
+terraform_data.network_fix (local-exec): node/canteen-m03 condition met
+terraform_data.network_fix: Creation complete after 15s [id=84b4ead2-e26a-5f43-075d-2429865a8865]
+
+Apply complete! Resources: 2 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+api_server = "https://192.168.58.2:8443"
+cluster_name = "canteen"

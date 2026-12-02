@@ -1,0 +1,121 @@
+minikube_cluster.canteen: Refreshing state... [id=canteen]
+terraform_data.network_fix: Refreshing state... [id=9026fb46-6d8d-b087-e7aa-6f99e2623319]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  - destroy
+
+Terraform will perform the following actions:
+
+  # minikube_cluster.canteen will be destroyed
+  - resource "minikube_cluster" "canteen" {
+      - addons                     = [
+          - "default-storageclass",
+          - "storage-provisioner",
+        ] -> null
+      - apiserver_ips              = [] -> null
+      - apiserver_name             = "minikubeCA" -> null
+      - apiserver_names            = [] -> null
+      - apiserver_port             = 8443 -> null
+      - auto_pause_interval        = 1 -> null
+      - auto_update_drivers        = true -> null
+      - base_image                 = "gcr.io/k8s-minikube/kicbase:v0.0.51@sha256:4a1c825b61479e6c898851ea66f13c620aaeab6002746e95067fc2c4b38a0b24" -> null
+      - cache_images               = true -> null
+      - cert_expiration            = 1576800 -> null
+      - client_certificate         = (sensitive value) -> null
+      - client_key                 = (sensitive value) -> null
+      - cluster_ca_certificate     = (sensitive value) -> null
+      - cluster_name               = "canteen" -> null
+      - cni                        = "kindnet" -> null
+      - container_runtime          = "docker" -> null
+      - cpus                       = "2" -> null
+      - delete_on_failure          = false -> null
+      - disable_coredns_log        = false -> null
+      - disable_driver_mounts      = false -> null
+      - disable_metrics            = false -> null
+      - disable_optimizations      = false -> null
+      - disk_size                  = "20000mb" -> null
+      - dns_domain                 = "cluster.local" -> null
+      - dns_proxy                  = false -> null
+      - dns_servers                = [] -> null
+      - download_only              = false -> null
+      - driver                     = "docker" -> null
+      - dry_run                    = false -> null
+      - embed_certs                = false -> null
+      - extra_config               = [] -> null
+      - extra_disks                = 0 -> null
+      - force                      = false -> null
+      - force_systemd              = false -> null
+      - ha                         = false -> null
+      - host                       = "https://192.168.58.2:8443" -> null
+      - host_dns_resolver          = true -> null
+      - host_only_cidr             = "192.168.59.1/24" -> null
+      - host_only_nic_type         = "virtio" -> null
+      - hyperkit_vsock_ports       = [] -> null
+      - hyperv_use_external_switch = false -> null
+      - id                         = "canteen" -> null
+      - insecure_registry          = [] -> null
+      - install_addons             = true -> null
+      - interactive                = true -> null
+      - iso_url                    = [
+          - "https://github.com/kubernetes/minikube/releases/download/v1.39.0/minikube-v1.39.0-amd64.iso",
+        ] -> null
+      - keep_context               = false -> null
+      - kvm_gpu                    = false -> null
+      - kvm_hidden                 = false -> null
+      - kvm_network                = "default" -> null
+      - kvm_numa_count             = 1 -> null
+      - kvm_qemu_uri               = "qemu:///system" -> null
+      - mdns                       = false -> null
+      - memory                     = "2048mb" -> null
+      - mount                      = false -> null
+      - mount_9p_version           = "9p2000.L" -> null
+      - mount_gid                  = "docker" -> null
+      - mount_msize                = 262144 -> null
+      - mount_port                 = 0 -> null
+      - mount_string               = "/home:/minikube-host" -> null
+      - mount_type                 = "9p" -> null
+      - mount_uid                  = "docker" -> null
+      - namespace                  = "default" -> null
+      - nat_nic_type               = "virtio" -> null
+      - native_ssh                 = true -> null
+      - nfs_share                  = [] -> null
+      - nfs_shares_root            = "/nfsshares" -> null
+      - no_kubernetes              = false -> null
+      - no_vtx_check               = false -> null
+      - nodes                      = 3 -> null
+      - output                     = "text" -> null
+      - ports                      = [] -> null
+      - preload                    = true -> null
+      - preload_source             = "auto" -> null
+      - registry_mirror            = [] -> null
+      - rosetta                    = false -> null
+      - service_cluster_ip_range   = "10.96.0.0/12" -> null
+      - socket_vmnet_client_path   = "/usr/local/opt/socket_vmnet/bin/socket_vmnet_client" -> null
+      - socket_vmnet_path          = "/usr/local/var/run/socket_vmnet" -> null
+      - ssh_port                   = 22 -> null
+      - ssh_user                   = "root" -> null
+      - vm                         = false -> null
+      - vmnet_offloading           = false -> null
+      - wait_timeout               = 6 -> null
+        # (11 unchanged attributes hidden)
+    }
+
+  # terraform_data.network_fix will be destroyed
+  - resource "terraform_data" "network_fix" {
+      - id = "9026fb46-6d8d-b087-e7aa-6f99e2623319" -> null
+    }
+
+Plan: 0 to add, 0 to change, 2 to destroy.
+
+Changes to Outputs:
+  - api_server   = "https://192.168.58.2:8443" -> null
+  - cluster_name = "canteen" -> null
+terraform_data.network_fix: Destroying... [id=9026fb46-6d8d-b087-e7aa-6f99e2623319]
+terraform_data.network_fix: Destruction complete after 0s
+minikube_cluster.canteen: Destroying... [id=canteen]
+minikube_cluster.canteen: Still destroying... [id=canteen, 00m10s elapsed]
+minikube_cluster.canteen: Still destroying... [id=canteen, 00m20s elapsed]
+minikube_cluster.canteen: Destruction complete after 23s
+
+Destroy complete! Resources: 2 destroyed.

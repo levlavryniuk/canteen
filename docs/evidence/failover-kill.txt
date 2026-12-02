@@ -1,0 +1,6 @@
+canteen-54bd69fb76-2fdvv canteen-m03
+canteen-54bd69fb76-47c6f canteen-m02
+11:08:48 kill canteen-m03
+canteen-54bd69fb76-2fdvv Running canteen-m03
+canteen-54bd69fb76-47c6f Running canteen-m02
+499 requests, 45 failed, failure window 51497 ms
