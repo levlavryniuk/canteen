@@ -46,3 +46,8 @@ test("an order needs the token", async () => {
 test("an unknown item is rejected", async () => {
   expect((await order("pizza")).status).toBe(400);
 });
+
+test("tea can be ordered", async () => {
+  const res = await order("tea");
+  expect(res.status).toBe(201);
+});
