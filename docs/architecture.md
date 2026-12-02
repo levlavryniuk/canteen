@@ -22,4 +22,4 @@
  GitHub Actions           -> lint, test, image build (nothing pushed)
 ```
 
-Each node is a Docker container. Two replicas are spread one per node by a topology spread constraint, and the spare worker is where a pod lands when a node is drained or lost.
+Each node is a Docker container. A topology spread constraint puts the two replicas on different workers. The third worker is spare: when a worker is drained or lost, its pod is rescheduled there.
