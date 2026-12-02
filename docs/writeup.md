@@ -21,7 +21,7 @@ Not done yet: the repository has no GitHub remote, so the pipeline has not run, 
 
 - `docs/evidence/terraform-apply.txt`: apply from nothing.
 - `docs/evidence/terraform-plan-no-changes.txt`: re-plan, "No changes".
-- `docs/evidence/terraform-destroy.txt`: teardown.
+- `docs/evidence/terraform-destroy.txt`: teardown. The kind provider prints the cluster's client key and certificates in this output. They are redacted in the file, but earlier commits (and the earlier minikube evidence) contain the real values. Those belong to clusters that have since been destroyed, so they open nothing; this is the rotation.
 
 ## Kubernetes
 
